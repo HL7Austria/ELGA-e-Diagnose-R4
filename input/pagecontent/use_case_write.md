@@ -71,7 +71,7 @@ Dieser Anwendungsfall kann pro Patient für jede der drei Summary-Listen maximal
 ##### Ablauf
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab.
-3. Ist `List.emptyReason = notstarted`, handelt es sich um eine initialisierte, aber fachlich noch nicht bestätigten leeren Summary-Liste.
+3. Ist `List.emptyReason = notstarted`, handelt es sich um eine initialisierte, aber fachlich noch nicht bestätigte leere Summary-Liste.
 4. Bestätigt der GDA, dass für die Person aktuell keine Summary-Einträge dokumentiert werden müssen, setzt er `List.emptyReason = nilknown`.
 5. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Summary-Liste an die e-Diagnose-Fachanwendung.
 
