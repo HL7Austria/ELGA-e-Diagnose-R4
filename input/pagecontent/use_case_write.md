@@ -183,7 +183,7 @@ Daten bestehender Einträge können nicht im Sinne eines Updates (`PUT`) veränd
 ##### Ablauf
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab.
-2. Der GDA wählt den fachlich zu bearbeitenden Summary-Einträge aus.
+2. Der GDA wählt den fachlich zu bearbeitenden Summary-Eintrag aus.
 3. Der GDA übernimmt die Daten in einen neuen Eintrag.
 4. Der GDA ändert die Daten entsprechend.
    1. Eine Verknüpfung des alten mit dem neuen Eintrag erfolgt dadurch, dass beide Einträge denselben Business Identifier erhalten.
