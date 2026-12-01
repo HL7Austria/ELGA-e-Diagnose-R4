@@ -233,10 +233,10 @@
   </div>
 
   <div class="caption">
-    <p class="st on0"><span class="d">03.03.2026</span><b>Initialisierung.</b> Die e-Diagnose Fachanwendung legt je Kategorie eine leere Summary-Liste an.</p>
+    <p class="st on0"><span class="d">03.03.2026</span><b>Initialisierung.</b> Die e-Diagnose-Fachanwendung legt je Kategorie eine leere Summary-Liste an.</p>
     <p class="st on1"><span class="d">03.03.2026</span><b>1. Arztbesuch.</b> Hypertonie und Amoxicillin-Allergie kommen in die Summary-Listen, die eitrige Angina nur in die Gesamtansicht.</p>
     <p class="st on2"><span class="d">09.03.2026</span><b>2. Arztbesuch.</b> Morbus Crohn und partielle Resektion des Dickdarms werden in die Summary-Listen aufgenommen – Morbus Crohn allerdings irrtümlich mit dem Code für Hyperthyreose. Diarrhö und Candida-Balanitis kommen nur in die Gesamtansicht.</p>
-    <p class="st on3"><span class="d">09.03.2026</span><b>Storno.</b> Die Ärztin bemerkt den falschen Code und storniert den Eintrag. Die Fachanwendung entfernt ihn selbst aus der Summary-Liste.</p>
+    <p class="st on3"><span class="d">09.03.2026</span><b>Storno.</b> Die Ärztin bemerkt den falschen Code und storniert den Eintrag. Die e-Diagnose-Fachanwendung entfernt ihn selbst aus der Summary-Liste.</p>
     <p class="st on4"><span class="d">09.03.2026</span><b>Korrektur.</b> Die Ärztin erfasst Morbus Crohn korrekt und nimmt ihn in die Summary-Liste auf. Der stornierte Eintrag bleibt in der Gesamtansicht sichtbar.</p>
     <p class="st on5"><span class="d">20.04.2026</span><b>Löschung durch den Patienten.</b> Max Mustermann löscht die Candida-Balanitis über das Zugangsportal aus seiner Gesamtansicht.</p>
   </div>
@@ -322,12 +322,12 @@
 
   <div class="wire">
     <p class="wire-t" role="heading" aria-level="3">Datenaustausch in diesem Schritt</p>
-    <div class="lanes"><span>Client &ndash; GDA-Software bzw. Zugangsportal</span><span>e-Diagnose Fachanwendung</span></div>
+    <div class="lanes"><span>Client &ndash; GDA-Software bzw. Zugangsportal</span><span>e-Diagnose-Fachanwendung</span></div>
     <div class="msgs">
       <!-- 0 Initialisierung -->
       <div class="msg req st on0"><code>GET /List?code=http://loinc.org|11450-4&_include=List:item</code><span class="t">aktuelle Summary-Liste abrufen</span></div>
       <div class="msg res st on0"><code>200 Bundle</code><span class="t"><a href="List-ConditionListEmpty.html">leere Liste</a>, emptyReason notstarted, v1</span></div>
-      <p class="note st on0">ebenso für <a href="List-ProcedureListEmpty.html">47519-4 (Prozeduren)</a> und <a href="List-AllergyListEmpty.html">48765-2 (Allergien)</a> · List.source = <a href="Device-DeviceExample.html">e-Diagnose Fachanwendung</a></p>
+      <p class="note st on0">ebenso für <a href="List-ProcedureListEmpty.html">47519-4 (Prozeduren)</a> und <a href="List-AllergyListEmpty.html">48765-2 (Allergien)</a> · List.source = <a href="Device-DeviceExample.html">e-Diagnose-Fachanwendung</a></p>
 
       <!-- 1 Erstvorstellung -->
       <div class="msg req st on1"><code>POST /Condition</code><span class="t">2× Diagnose (<a href="Condition-ConditionEntry01.html">Hypertonie</a>, <a href="Condition-ConditionEntry02.html">Angina</a>), dazu 1× POST /AllergyIntolerance (<a href="AllergyIntolerance-AllergyEntry01.html">Amoxicillin</a>)</span></div>
@@ -356,7 +356,7 @@
       <div class="msg res st on3"><code>200 Bundle</code><span class="t"><a href="Bundle-ConditionListSearchSet02.html">List v3</a> – falscher Code für Morbus Crohn</span></div>
       <div class="msg req st on3"><code>POST /Condition/[id]/$entered-in-error</code><span class="t"><a href="Parameters-ConditionEnteredInErrorParameters01.html">Parameters</a>: reason = "Falscher Code ausgewählt"</span></div>
       <div class="msg res st on3"><code>200 OK</code><span class="t"><a href="Parameters-ConditionEnteredInErrorResponse01.html">Parameters</a>: entry = <a href="Condition-ConditionEntry03EnteredInError.html">stornierter Eintrag</a> (practitioner, datetime, reason), list = <a href="List-ConditionList03.html">List v4</a></span></div>
-      <p class="note st on3">die Fachanwendung entfernt den Eintrag selbst aus der Summary-Liste und liefert die neue Listenversion in der Antwort mit – kein $write durch den Client · List.source = stornierender GDA</p>
+      <p class="note st on3">die e-Diagnose-Fachanwendung entfernt den Eintrag selbst aus der Summary-Liste und liefert die neue Listenversion in der Antwort mit – kein $write durch den Client · List.source = stornierender GDA</p>
       <div class="msg req st on3"><code>GET /List?code=http://loinc.org|11450-4&_include=List:item</code><span class="t">Ergebnis prüfen</span></div>
       <div class="msg res st on3"><code>200 Bundle</code><span class="t"><a href="Bundle-ConditionListSearchSet03.html">List v4</a>, ohne den stornierten Eintrag</span></div>
 

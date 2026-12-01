@@ -14,7 +14,7 @@ Dieser Anwendungsfall ermöglicht dem GDA das Erfassen eines neuen Eintrags in d
 2. Der GDA erstellt einen neuen Eintrag und erfasst die erforderlichen fachlichen Informationen.
 3. Der GDA führt ein `POST /[Condition|Procedure|AllergyIntolerance]` aus und übermittelt die neue Ressource an die e-Diagnose-Fachanwendung.
 4. Die e-Diagnose-Fachanwendung validiert die übermittelte Ressource.
-5. Ist die Validierung erfolgreich, wird die neue Ressource gespeichert. Ist die Validierung nicht erfolgreich, wird die Ressource nicht gespeichert. Die Fachanwendung liefert ein OperationOutcome mit den aufgetretenen Validierungsfehlern zurück.
+5. Ist die Validierung erfolgreich, wird die neue Ressource gespeichert. Ist die Validierung nicht erfolgreich, wird die Ressource nicht gespeichert. Die e-Diagnose-Fachanwendung liefert ein OperationOutcome mit den aufgetretenen Validierungsfehlern zurück.
 
 ##### Sequenzdiagramm 
 
@@ -28,9 +28,9 @@ Dieser Anwendungsfall erlaubt dem GDA die Stornierung eines Eintrags. Dabei ist 
 ##### Ablauf
 
 1. Um einen Eintrag zu stornieren, führt der GDA die [`$entered-in-error`-Operation](OperationDefinition-at-ediag-operation-entry-entered-in-error.html) auf (`POST /[Condition|Procedure|AllergyIntolerance]/[id]/$entered-in-error`) den zu stornierenden Eintrag aus.
-2. Optional kann der GDA einen Grund für die Stornierung angeben, der durch die Fachanwendung in den zu stornierenden Eintrag übernommen wird.
+2. Optional kann der GDA einen Grund für die Stornierung angeben, der durch die e-Diagnose-Fachanwendung in den zu stornierenden Eintrag übernommen wird.
 3. Für den zu stornierenden Eintrag speichert die e-Diagnose-Fachanwendung, welcher GDA den Eintrag storniert hat sowie den Zeitpunkt der Stornierung.
-4. Sollte der zu stornierende Eintrag Teil der aktuellen Summary-Liste gewesen sein, erstellt die Fachanwendung eine neue Version der Summary-Liste ohne den stornierten Eintrag.
+4. Sollte der zu stornierende Eintrag Teil der aktuellen Summary-Liste gewesen sein, erstellt die e-Diagnose-Fachanwendung eine neue Version der Summary-Liste ohne den stornierten Eintrag.
 
 ##### Custom Operation
 
@@ -98,17 +98,17 @@ Die `$write`-Operation ist eine eigenständige Operation, die allerdings einen *
 ###### Alternativer Ablauf: Abgelehnte $write-Operation
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab.
-2. Die Fachanwendung liefert das SearchSet-Bundle zurück. Die in `List.meta.versionId` entspricht dem `ETag` für [Optimistic Locking](https://hl7.org/fhir/http.html#concurrency) mit dem Wert `123`.
+2. Die e-Diagnose-Fachanwendung liefert das SearchSet-Bundle zurück. Die in `List.meta.versionId` entspricht dem `ETag` für [Optimistic Locking](https://hl7.org/fhir/http.html#concurrency) mit dem Wert `123`.
 3. **GDA 1** macht **fachliche Änderungen** an der Summary-Liste.
 4. Währenddessen ruft **GDA 2** ebenfalls die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen). 
-5. Die Fachanwendung liefert das SearchSet-Bundle zurück. Auch in diesem Fall hat `List.meta.versionId` den Wert `123`.
+5. Die e-Diagnose-Fachanwendung liefert das SearchSet-Bundle zurück. Auch in diesem Fall hat `List.meta.versionId` den Wert `123`.
 6. **GDA 2** macht **fachliche Änderungen** an der Summary-Liste.
 7. **GDA 2** aktualisiert mittels [$write-Operation](use_case_write.html#summary-liste-aktualisieren-write) die Summary-Liste.
-8. Im Rahmen der Validierung der übermittelten Summary-Liste prüft die Fachanwendung, ob der mitgeschickte `If-Match`-Header mit der aktuellen `versionId` der Summary-Liste übereinstimmt.
+8. Im Rahmen der Validierung der übermittelten Summary-Liste prüft die e-Diagnose-Fachanwendung, ob der mitgeschickte `If-Match`-Header mit der aktuellen `versionId` der Summary-Liste übereinstimmt.
 9.  Die Prüfung verläuft erfolgreich, weil beide den Wert `123` haben. Die Änderungen werden übernommen und die neue Version der Summary-Liste wird persistiert. Dabei erhält die Summary-Liste die neue `List.meta.versionId` mit dem Wert `124`.
 12. **GDA 2** erhält die Meldung, dass die Aktualisierung erfolgreich durchgeführt wurde.
 13. Anschließend will **GDA 1** mittels [$write-Operation](use_case_write.html#summary-liste-aktualisieren-write) ebenfalls seine Version der Summary-Liste speichern.
-14. Die Fachanwendung validiert erneut die übermittelte Summary-Liste. Die Prüfung schlägt fehl, weil die aktuelle Summary-Liste in der Fachanwendung mittlerweile die `List.meta.versionId` mit dem Wert `124` besitzt. Die Fachanwendung lehnt das Speichern ab.
+14. Die e-Diagnose-Fachanwendung validiert erneut die übermittelte Summary-Liste. Die Prüfung schlägt fehl, weil die aktuelle Summary-Liste in der e-Diagnose-Fachanwendung mittlerweile die `List.meta.versionId` mit dem Wert `124` besitzt. Die e-Diagnose-Fachanwendung lehnt das Speichern ab.
 17. **GDA 1** erhält eine Fehlermeldung, dass zwischenzeitlich eine Version der Liste gespeichert wurde.
 18. **GDA 1** muss erneut die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) abrufen, die zwischenzeitlich vorgenommenen Änderungen prüfen und gegebenenfalls seine Änderungen erneut durchführen, bevor ein neuer Schreibvorgang erfolgen kann.
 
@@ -138,7 +138,7 @@ Dieser Anwendungsfall setzt voraus, dass der Eintrag, den der GDA der Summary-Li
 2. Der GDA wählt den bestehenden Eintrag aus. 
 3. Der GDA fügt den Eintrag als neuen `List.entry` in die Liste ein.
   * `List.entry.item` enthält die Referenz auf den bestehenden Eintrag. 
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die Fachanwendung.
+1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 
@@ -153,7 +153,7 @@ Dieser Anwendungsfall erlaubt das entfernen eines Eintrags aus einer Summary-Lis
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab und erhält das entsprechende SearchSet-Bundle.
 2. Der GDA entfernt den Eintrag oder die Einträge aus der Summary-Liste. Das bedeutet, dass der entsprechende `List.entry` entfernt wird.
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die Fachanwendung.
+1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 
@@ -168,7 +168,7 @@ Dieser Anwendungsfall erlaubt es dem GDA, die Reihenfolge der Einträge innerhal
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab und erhält das entsprechende SearchSet-Bundle.
 2. Der GDA ordnet die Einträge der Summary-Liste in die gewünschte Reihenfolge.
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die Fachanwendung.
+1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 #### Eintrag in der Summary-Liste bearbeiten
 
@@ -191,7 +191,7 @@ Daten bestehender Einträge können nicht im Sinne eines Updates (`PUT`) veränd
 6. Der GDA entfernt den alten Eintrag aus der Summary-Liste, indem der entsprechende `List.entry` entfernt wird.
 7. Der GDA fügt den neuen Eintrag zur Summary-Liste hinzu, indem der Eintrag als neuer `List.entry` in die Liste eingefügt wird.
    * `List.entry.item` enthält die Referenz auf den neuen Eintrag.
-8. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die Fachanwendung.
+8. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 

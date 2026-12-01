@@ -1,7 +1,7 @@
 Instance: AtEdiagEntryDelete
 InstanceOf: OperationDefinition
 Title: "e-Diagnose Operation $delete"
-Description: """Die `$delete`-Operation löscht einen bestimmten Eintrag aus der e-Diagnose Fachanwendung."""
+Description: """Die `$delete`-Operation löscht einen bestimmten Eintrag aus der e-Diagnose-Fachanwendung."""
 Usage: #definition
 
 * id = "at-ediag-operation-entry-delete"
@@ -12,7 +12,7 @@ Usage: #definition
 * purpose = """
 ### Wer ruft diese Operation in welchem Zusammenhang auf?
 
-Möchte der ELGA-Teilnehmer einen Eintrag aus der e-Diagnose Fachanwendung löschen, muss diese Operation ausgeführt werden.
+Möchte der ELGA-Teilnehmer einen Eintrag aus der e-Diagnose-Fachanwendung löschen, muss diese Operation ausgeführt werden.
 
 ### Anwendungskontext
 
@@ -20,17 +20,17 @@ Die Teilnehmerrechte können – abgesehen vom Widerspruch über die ELGA-Widers
 
 ### Voraussetzung für den Aufruf
 
-- Der zu löschende Eintrag muss in der e-Diagnose Fachanwendung vorhanden sein.
+- Der zu löschende Eintrag muss in der e-Diagnose-Fachanwendung vorhanden sein.
 
 ### Detaillierte Business-Logik
 
-1. Der Eintrag (Condition, Procedure oder AllergyIntolerance) wird anhand der übergebenen ID aus der e-Diagnose Fachanwendung gelöscht.
+1. Der Eintrag (Condition, Procedure oder AllergyIntolerance) wird anhand der übergebenen ID aus der e-Diagnose-Fachanwendung gelöscht.
 2. Ist der Eintrag Teil der jeweiligen Summary-Liste, wird er auch aus der Summary-Liste entfernt. Als Autor (`List.source`) der Summary-Liste wird der Patient dokumentiert.
   1. Ist es der letzte Eintrag, der aus der jeweiligen Summary-Liste entfernt wurde, erhält die Summary-Liste `List.emptyReason=nilknown`. 
 
 ### Validierung / Fehlerbehandlung
 
-- Der zu löschende Eintrag muss in der e-Diagnose Fachanwendung vorhanden sein.
+- Der zu löschende Eintrag muss in der e-Diagnose-Fachanwendung vorhanden sein.
 """
 * affectsState = true  // Ändert den Zustand am Server
 * code = #delete

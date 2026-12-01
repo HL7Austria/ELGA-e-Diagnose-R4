@@ -1,6 +1,6 @@
 ### Wer ruft diese Operation in welchem Zusammenhang auf?
 
-Möchte der ELGA-Teilnehmer eine Version einer Summary-Liste aus der e-Diagnose Fachanwendung löschen, muss diese Operation ausgeführt werden.
+Möchte der ELGA-Teilnehmer eine Version einer Summary-Liste aus der e-Diagnose-Fachanwendung löschen, muss diese Operation ausgeführt werden.
 
 ### Anwendungskontext
 
@@ -12,9 +12,9 @@ Die Teilnehmerrechte können – abgesehen vom Widerspruch über die ELGA-Widers
 
 ### Detaillierte Business-Logik
 
-1. Die Version einer Summary-Liste wird anhand der übergebenen `versionId` aus der e-Diagnose Fachanwendung gelöscht.
-2. Wurde die letzte Version einer Summary-Liste gelöscht, erstellt die e-Diagnose Fachanwendung automatisch eine neue Summary-Liste mit `List.emptyReason=nilknown`. Als Autor (`List.source`) der Summary-Liste wird der Patient dokumentiert.
+1. Die Version einer Summary-Liste wird anhand der übergebenen `versionId` aus der e-Diagnose-Fachanwendung gelöscht.
+2. Wurde die letzte Version einer Summary-Liste gelöscht, erstellt die e-Diagnose-Fachanwendung automatisch eine neue Summary-Liste mit `List.emptyReason=nilknown`. Als Autor (`List.source`) der Summary-Liste wird der Patient dokumentiert.
 
 ### Validierung / Fehlerbehandlung
 
-- Die zu löschende Version der Summary-Liste muss in der e-Diagnose Fachanwendung vorhanden sein.
+- Die zu löschende Version der Summary-Liste muss in der e-Diagnose-Fachanwendung vorhanden sein.
