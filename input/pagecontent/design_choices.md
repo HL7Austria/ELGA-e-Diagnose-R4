@@ -71,7 +71,7 @@ In diesem IG werden daher alle Requests ab dem `/[type]` dargestellt.
 
 ### MustSupport-Kennzeichnung von relevanten Elementen
 
-Relevanten Elemente innerhalb der Profile werden mit [MustSupport](https://hl7.org/fhir/R4/conformance-rules.html#mustSupport) gekennzeichnet.
+Relevante Elemente innerhalb der Profile werden mit [MustSupport](https://hl7.org/fhir/R4/conformance-rules.html#mustSupport) gekennzeichnet.
 
 Alle so gekennzeichneten Elemente werden von der e-Diagnose-Fachanwendung verarbeitet. 
 
