@@ -54,7 +54,7 @@ Description: "Dieses List-Profil passt die List-Resource für die Anforderungen 
 
 // --- Entries ---
 * entry 0..* MS
-* entry ^short = "Die Reihenfolge der Listeneinträge kann in die Fachanwendung zurückgeschrieben werden. Gleichzeitig kann die Sortierung in lokalen Systemen erfolgen."
+* entry ^short = "Die Reihenfolge der Listeneinträge kann in die e-Diagnose-Fachanwendung zurückgeschrieben werden. Gleichzeitig kann die Sortierung in lokalen Systemen erfolgen."
 
 * entry.flag 0..0
 * entry.flag ^short = "Kennzeichnung des Status entsprechend eines Workflows ist für die e-Diagnose nicht relevant."

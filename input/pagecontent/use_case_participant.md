@@ -33,7 +33,7 @@ Dieser Anwendungsfall beschreibt, wie ein ELGA-Teilnehmer einzelne Versionen ein
 1. Der ELGA-Teilnehmer ruft [alle Versionen einer Summary-Liste](use_case_read.html#versionen-einer-summary-liste-abrufen) ab.
 2. Um eine Version der Summary-Liste zu löschen, führt der ELGA-Teilnehmer über das Zugangsportal die [`$delete-history-version`-Operation](OperationDefinition-at-ediag-operation-list-delete-history-version.html) auf die zu löschende Summary-Listenversion aus.
 3. Die e-Diagnose-Fachanwendung löscht die entsprechende Summary-Listenversion.
-4. Wird die letzte Summary-Listenversion gelöscht, legt die e-Diagnose Fachanwendung eine neue Summary-Liste mit `List.emptyReason = nilknown` an.
+4. Wird die letzte Summary-Listenversion gelöscht, legt die e-Diagnose-Fachanwendung eine neue Summary-Liste mit `List.emptyReason = nilknown` an.
  
 ##### Custom Operation
 
