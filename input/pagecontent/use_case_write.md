@@ -91,7 +91,7 @@ Die `$write`-Operation ist eine eigenständige Operation, die allerdings einen *
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab.
 2. Der GDA nimmt Änderungen an der Summary-Liste vor.
 3. Der GDA übermittelt via `POST /List/$write` die aktualisierte Summary-Liste.
-4. Die e-Diagnose-Fachanwendung speichert, für welchen Patienten, welcher GDA, zu welchem Zeitpunkt die Summary-Liste aktualisiert hat.
+4. Die e-Diagnose-Fachanwendung speichert, welcher GDA die Summary-Liste wann für welchen Patienten aktualisiert hat.
 5. Die e-Diagnose-Fachanwendung [validiert](OperationDefinition-at-ediag-operation-list-write.html#validierung--fehlerbehandlung) in der Folge die empfangenen Daten.
 6. Nach erfolgreicher Validierung wird die Summary-Liste persistiert.
 
