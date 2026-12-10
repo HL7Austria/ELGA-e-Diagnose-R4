@@ -17,9 +17,9 @@ Dieser Anwendungsfall ermöglicht den lesenden Zugriff auf einen einzelnen Eintr
 ##### Ablauf
 
 1. Der GDA oder ELGA-Teilnehmer haben einen der folgenden Requests durchgeführt: 
-   3. [Abruf aller Einträge](#alle-einträge-abrufen)
-   1. [Abruf der aktuellen Summary-Liste](#aktuelle-summary-liste-abrufen)
-   2. [Abruf der Summary-Listenversionen](#versionen-einer-summary-liste-abrufen)
+   1. [Abruf aller Einträge](#alle-einträge-abrufen)
+   2. [Abruf der aktuellen Summary-Liste](#aktuelle-summary-liste-abrufen)
+   3. [Abruf der Summary-Listenversionen](#versionen-einer-summary-liste-abrufen)
 2. Auf Basis des zuvor ausgeführten Requests wählt der GDA oder ELGA-Teilnehmer einen Eintrag aus, der durch dessen `id` eindeutig identifiziert wird.
 3. Der GDA oder ELGA-Teilnehmer führen ein `GET /[Condition|Procedure|AllergyIntolerance]?_id=[id]` aus, um den ausgewählten Eintrag von der e-Diagnose-Fachanwendung abzurufen.
 4. Die e-Diagnose-Fachanwendung gibt ein SearchSet-Bundle zurück, das zumindest den abgefragten Eintrag enthält, sollte dieser vorhanden sein.

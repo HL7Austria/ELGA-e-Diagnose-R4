@@ -49,8 +49,8 @@ Die Bearbeitung innerhalb einer Summary-Liste wird [hier](#eintrag-in-der-summar
 
 ##### Ablauf
 
-2. Der GDA ruft [alle Einträge](use_case_read.html#alle-einträge-abrufen) oder [einen einzelnen Eintrag](use_case_read.html#einzelnen-eintrag-abrufen) ab.
-3. Der GDA wählt den fachlich zu bearbeitenden Eintrag aus.
+1. Der GDA ruft [alle Einträge](use_case_read.html#alle-einträge-abrufen) oder [einen einzelnen Eintrag](use_case_read.html#einzelnen-eintrag-abrufen) ab.
+2. Der GDA wählt den fachlich zu bearbeitenden Eintrag aus.
 3. Der GDA übernimmt die Daten in einen neuen Eintrag.
 4. Der GDA ändert die Daten entsprechend.
    1. Eine Verknüpfung des alten mit dem neuen Eintrag erfolgt dadurch, dass beide Einträge denselben Business Identifier (`[Condition|Procedure|AllergyIntolerance].identifier`) erhalten.
@@ -71,9 +71,9 @@ Dieser Anwendungsfall kann pro Patient für jede der drei Summary-Listen maximal
 ##### Ablauf
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab.
-3. Ist `List.emptyReason = notstarted`, handelt es sich um eine initialisierte, aber fachlich noch nicht bestätigte leere Summary-Liste.
-4. Bestätigt der GDA, dass für die Person aktuell keine Summary-Einträge dokumentiert werden müssen, setzt er `List.emptyReason = nilknown`.
-5. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Summary-Liste an die e-Diagnose-Fachanwendung.
+2. Ist `List.emptyReason = notstarted`, handelt es sich um eine initialisierte, aber fachlich noch nicht bestätigte leere Summary-Liste.
+3. Bestätigt der GDA, dass für die Person aktuell keine Summary-Einträge dokumentiert werden müssen, setzt er `List.emptyReason = nilknown`.
+4. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Summary-Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 
@@ -105,12 +105,12 @@ Die `$write`-Operation ist eine eigenständige Operation, die allerdings einen *
 6. **GDA 2** macht **fachliche Änderungen** an der Summary-Liste.
 7. **GDA 2** aktualisiert mittels [$write-Operation](use_case_write.html#summary-liste-aktualisieren-write) die Summary-Liste.
 8. Im Rahmen der Validierung der übermittelten Summary-Liste prüft die e-Diagnose-Fachanwendung, ob der mitgeschickte `If-Match`-Header mit der aktuellen `versionId` der Summary-Liste übereinstimmt.
-9.  Die Prüfung verläuft erfolgreich, weil beide den Wert `123` haben. Die Änderungen werden übernommen und die neue Version der Summary-Liste wird persistiert. Dabei erhält die Summary-Liste die neue `List.meta.versionId` mit dem Wert `124`.
-12. **GDA 2** erhält die Meldung, dass die Aktualisierung erfolgreich durchgeführt wurde.
-13. Anschließend will **GDA 1** mittels [$write-Operation](use_case_write.html#summary-liste-aktualisieren-write) ebenfalls seine Version der Summary-Liste speichern.
-14. Die e-Diagnose-Fachanwendung validiert erneut die übermittelte Summary-Liste. Die Prüfung schlägt fehl, weil die aktuelle Summary-Liste in der e-Diagnose-Fachanwendung mittlerweile die `List.meta.versionId` mit dem Wert `124` besitzt. Die e-Diagnose-Fachanwendung lehnt das Speichern ab.
-17. **GDA 1** erhält eine Fehlermeldung, dass zwischenzeitlich eine Version der Liste gespeichert wurde.
-18. **GDA 1** muss erneut die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) abrufen, die zwischenzeitlich vorgenommenen Änderungen prüfen und gegebenenfalls seine Änderungen erneut durchführen, bevor ein neuer Schreibvorgang erfolgen kann.
+9. Die Prüfung verläuft erfolgreich, weil beide den Wert `123` haben. Die Änderungen werden übernommen und die neue Version der Summary-Liste wird persistiert. Dabei erhält die Summary-Liste die neue `List.meta.versionId` mit dem Wert `124`.
+10. **GDA 2** erhält die Meldung, dass die Aktualisierung erfolgreich durchgeführt wurde.
+11. Anschließend will **GDA 1** mittels [$write-Operation](use_case_write.html#summary-liste-aktualisieren-write) ebenfalls seine Version der Summary-Liste speichern.
+12. Die e-Diagnose-Fachanwendung validiert erneut die übermittelte Summary-Liste. Die Prüfung schlägt fehl, weil die aktuelle Summary-Liste in der e-Diagnose-Fachanwendung mittlerweile die `List.meta.versionId` mit dem Wert `124` besitzt. Die e-Diagnose-Fachanwendung lehnt das Speichern ab.
+13. **GDA 1** erhält eine Fehlermeldung, dass zwischenzeitlich eine Version der Liste gespeichert wurde.
+14. **GDA 1** muss erneut die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) abrufen, die zwischenzeitlich vorgenommenen Änderungen prüfen und gegebenenfalls seine Änderungen erneut durchführen, bevor ein neuer Schreibvorgang erfolgen kann.
 
 ##### Custom Operation
 
@@ -138,7 +138,7 @@ Dieser Anwendungsfall setzt voraus, dass der Eintrag, den der GDA der Summary-Li
 2. Der GDA wählt den bestehenden Eintrag aus. 
 3. Der GDA fügt den Eintrag als neuen `List.entry` in die Liste ein.
   * `List.entry.item` enthält die Referenz auf den bestehenden Eintrag. 
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
+4. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 
@@ -153,7 +153,7 @@ Dieser Anwendungsfall erlaubt das entfernen eines Eintrags aus einer Summary-Lis
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab und erhält das entsprechende SearchSet-Bundle.
 2. Der GDA entfernt den Eintrag oder die Einträge aus der Summary-Liste. Das bedeutet, dass der entsprechende `List.entry` entfernt wird.
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
+3. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 ##### Sequenzdiagramm
 
@@ -168,7 +168,7 @@ Dieser Anwendungsfall erlaubt es dem GDA, die Reihenfolge der Einträge innerhal
 
 1. Der GDA ruft die [aktuelle Summary-Liste](use_case_read.html#aktuelle-summary-liste-abrufen) ab und erhält das entsprechende SearchSet-Bundle.
 2. Der GDA ordnet die Einträge der Summary-Liste in die gewünschte Reihenfolge.
-1. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
+3. Der GDA führt die [`$write`-Operation](use_case_write.html#summary-liste-aktualisieren-write) aus und übermittelt die aktualisierte Liste an die e-Diagnose-Fachanwendung.
 
 #### Eintrag in der Summary-Liste bearbeiten
 
