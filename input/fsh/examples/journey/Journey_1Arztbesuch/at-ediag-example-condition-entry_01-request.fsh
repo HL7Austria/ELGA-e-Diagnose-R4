@@ -13,6 +13,8 @@ Usage: #example
 
 
 * code.coding[0] = $cs-sct#38341003 "Hypertensive disorder, systemic arterial"
+* code.extension[additional-info].valueString = "schlecht eingestellt"
+* code.text = "Hypertensive disorder, systemic arterial schlecht eingestellt"
 
 * subject
   * identifier[0]

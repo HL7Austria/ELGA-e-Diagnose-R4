@@ -37,8 +37,12 @@ Description: "Dieses Condition-Profil passt die Condition-Resource für die Anfo
 * code 1..1 MS
 * code from AtEDiagConditionCode (required)
 * code ^short = "Diagnosecode (Codierservice); Freitext ist nicht zulässig."
-* code.text 0..0
-* code.text ^short = "Die ursprüngliche textuelle Eingabe soll im Feld note.text dokumentiert werden."
+* code.extension contains AtEdiagExtCodeAdditionalInfo named additional-info 0..1 MS
+* code.extension[additional-info] ^short = "Zusatzinformation zum codierten Konzept, die an coding.display angehängt wird."
+* code.text 0..1 MS
+* code.text ^short = "Text zur Diagnose: coding.display, ggf. ergänzt um Zusatzinformation (Extension additional-info)."
+* code.text ^comment = "Bildungsregel: ohne Extension additional-info gilt code.text = coding.display; mit Extension gilt code.text = coding.display + ' ' + additional-info.valueString (genau ein Leerzeichen, exakter Vergleich). Ist die Extension vorhanden, muss code.text befüllt sein."
+* code obeys condition-code-text and condition-code-additional-info-text
 
 * subject 1..1 MS
 * subject only Reference(HL7ATCorePatient)
@@ -94,3 +98,15 @@ Invariant: condition-status-combination
 Description: "Erlaubte Kombinationen von clinicalStatus und verificationStatus: active mit provisional, differential oder ohne verificationStatus; inactive mit refuted oder ohne verificationStatus."
 Severity: #error
 Expression: "verificationStatus.exists() implies ((verificationStatus.coding.exists(code = 'provisional' or code = 'differential') and clinicalStatus.coding.exists(code = 'active')) or (verificationStatus.coding.exists(code = 'refuted') and clinicalStatus.coding.exists(code = 'inactive')))"
+
+// code.text = coding.display (+ ' ' + Zusatzinformation)
+Invariant: condition-code-text
+Description: "Wenn code.text befüllt ist, muss er coding.display entsprechen, ggf. gefolgt von einem Leerzeichen und der Zusatzinformation aus der Extension additional-info."
+Severity: #error
+Expression: "text.exists() implies coding.exists((display + iif(%resource.code.extension('https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-ext-code-additional-info').exists(), ' ' + %resource.code.extension('https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-ext-code-additional-info').value, '')) = %resource.code.text)"
+
+// Zusatzinformation erfordert code.text
+Invariant: condition-code-additional-info-text
+Description: "Wenn die Extension additional-info vorhanden ist, muss code.text befüllt sein."
+Severity: #error
+Expression: "extension('https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-ext-code-additional-info').exists() implies text.exists()"
