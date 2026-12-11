@@ -62,12 +62,12 @@ pages:
     title: "Hintergrund"
   challenges.md:
     title: "Herausforderungen" 
-  transaction.md:
-    title: "Transaktionen"
-  actors.md:
-    title: "Akteure"
   design_choices.md:
     title: "Designentscheidungen"
+  actors.md:
+    title: "Akteure"
+  transaction.md:
+    title: "Transaktionen"
   use_cases.md:
     title: "Überblick Anwendungsfälle"
   use_case_read.md:

@@ -48,7 +48,7 @@ skinparam sequence {
 !define COLOR_ERROR    #FF8C0035
 
 actor GDA_1 as "GDA 1" COLOR_GDA_1
-participant eDiag_FA as "e-Diagnose Fachanwendung" COLOR_DIAG_FA
+participant eDiag_FA as "e-Diagnose-Fachanwendung" COLOR_DIAG_FA
 actor GDA_2 as "GDA 2" COLOR_GDA_2 
 
 
@@ -81,13 +81,13 @@ GDA_2 -> GDA_2: Summary-Liste bearbeiten
 GDA_2 -> eDiag_FA: ""POST /List/$write""\n""If-Match""-Header = ""W/"123"""
 
 activate eDiag_FA COLOR_DIAG_FA
-eDiag_FA -> eDiag_FA: Übermittelte Daten validieren\n""If-Match = W/"123""" im Header entspricht\n""List.meta.versionId"" der Fachanwendung ""123""
+eDiag_FA -> eDiag_FA: Übermittelte Daten validieren\n""If-Match = W/"123""" im Header entspricht\n""List.meta.versionId"" der e-Diagnose-Fachanwendung ""123""
 
 eDiag_FA -> eDiag_FA: Neue Summary-Liste persistieren
 
 note over eDiag_FA
   Nach Persistieren der Summary-Liste wird die 
-  ""List.meta.versionId"" der Fachanwendung 
+  ""List.meta.versionId"" der e-Diagnose-Fachanwendung 
   auf ""124"" erhöht.
 end note
 
@@ -101,7 +101,7 @@ deactivate eDiag_FA
 GDA_1 -> eDiag_FA: ""POST /List/$write""\n""If-Match""-Header = ""W/"123"""
 
 activate eDiag_FA COLOR_DIAG_FA
-eDiag_FA -> eDiag_FA: Validierung der übermittelten Daten schlägt fehl\n""If-Match = W/"123""" im Header stimmt nicht\nmit ""List.meta.versionId"" der Fachanwendung\nüberein.
+eDiag_FA -> eDiag_FA: Validierung der übermittelten Daten schlägt fehl\n""If-Match = W/"123""" im Header stimmt nicht\nmit ""List.meta.versionId"" der e-Diagnose-Fachanwendung\nüberein.
 
 note over eDiag_FA
   e-Diagnose-Fachanwendung lehnt Speichern ab.

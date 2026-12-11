@@ -5,7 +5,7 @@ Einträge (`Condition`, `Procedure`, `AllergyIntolerance`) werden ausschließlic
 
 Hintergrund ist die Versionierung der Summary-Liste: Jede Listenversion soll genau die Einträge zeigen, die zum jeweiligen Zeitpunkt eingetragen waren. Wären Einträge veränderbar, ließe sich das nur über versionierte Referenzen in `List.entry.item` sicherstellen. Diese wollte man für die e-Diagnose vermeiden, weil die Komplexität der Anwendung höher gewesen wäre. Stattdessen wird bei einer inhaltlichen Korrektur ein neuer Eintrag angelegt und die Summary-Liste aktualisiert.
 
-Um trotzdem eine Verknüpfung zwischen Einträgen herstellen zu können, kann der Business Identifier (siehe z. B. bei der [Condition.identifier:businessIdentifier](StructureDefinition-at-elga-ediag-condition-definitions.html#Condition.identifier:businessIdentifier)) von Einträgen verwendet werden. Ein Client kann diesen Identifier nutzen, um einzelne Einträge im Zuge einer Bearbeitung miteinander zu verknüpfen. Sollte dieser Identifier durch den Client nicht gesetzt werden, wird er von der Fachanwendung e-Diagnose vergeben.
+Um trotzdem eine Verknüpfung zwischen Einträgen herstellen zu können, kann der Business Identifier (siehe z. B. bei der [Condition.identifier:businessIdentifier](StructureDefinition-at-elga-ediag-condition-definitions.html#Condition.identifier:businessIdentifier)) von Einträgen verwendet werden. Ein Client kann diesen Identifier nutzen, um einzelne Einträge im Zuge einer Bearbeitung miteinander zu verknüpfen. Sollte dieser Identifier durch den Client nicht gesetzt werden, wird er von der e-Diagnose-Fachanwendung vergeben.
 
 Davon unberührt sind die Operationen [`$entered-in-error`](OperationDefinition-at-ediag-operation-entry-entered-in-error.html) und [`$delete`](OperationDefinition-at-ediag-operation-entry-delete.html). Bei einer Stornierung ergänzt die e-Diagnose-Fachanwendung lediglich die Angaben zur Stornierung (GDA, Zeitpunkt, Grund); alle weiteren Informationen des Eintrags bleiben unverändert. Bei einer Löschung durch den ELGA-Teilnehmer wird der Eintrag als Ganzes entfernt.
 
@@ -17,9 +17,9 @@ Stammdaten zu Gesundheitsdiensteanbietern (GDA) und Patienten werden ausschließ
 - **GDA:** OID des GDA laut GDA-Index (GDA-I)
 - **Patient:** bereichsspezifisches Personenkennzeichen Gesundheit (bPK-GH)
 
-Die e-Diagnose-Fachanwendung löst diese Identifier gegen den GDA-I bzw. den Zentralen Patientenindex (ZPI) auf. Bei Bedarf legt sie die zugehörigen Ressourcen an und ergänzt die logischen Referenzen um Referenzen auf diese Ressourcen (`Reference.reference`). Die übermittelten logischen Referenzen (`Reference.identifier`) dürfen dabei nicht ersetzt werden, sondern bleiben unverändert erhalten. Beim Abruf von Daten enthalten die Ressourcen daher sowohl die logischen als auch die aufgelösten Referenzen; die referenzierten Ressourcen können über die Fachanwendung nur mittels `_include` abgerufen werden (siehe [Verwendung von _include](#verwendung-von-_include)).
+Die e-Diagnose-Fachanwendung löst diese Identifier gegen den GDA-I bzw. den Zentralen Patientenindex (ZPI) auf. Bei Bedarf legt sie die zugehörigen Ressourcen an und ergänzt die logischen Referenzen um Referenzen auf diese Ressourcen (`Reference.reference`). Die übermittelten logischen Referenzen (`Reference.identifier`) dürfen dabei nicht ersetzt werden, sondern bleiben unverändert erhalten. Beim Abruf von Daten enthalten die Ressourcen daher sowohl die logischen als auch die aufgelösten Referenzen; die referenzierten Ressourcen können über die e-Diagnose-Fachanwendung nur mittels `_include` abgerufen werden (siehe [Verwendung von _include](#verwendung-von-_include)).
 
-Bei Referenzen, die auf mehrere Ressourcentypen verweisen können (z. B. `recorder`, `asserter` oder `List.source`), ergibt sich aus dem jewiligen `Reference.identifer.system`, ob es sich um eine OID oder ein bPK-GH handelt. Die e-Diagnose-Fachanwendung kann daraus den Identifier eindeutig zuordnen. Verweise auf Einträge (`List.entry.item`) sind hingegen immer Referenzen auf bereits in der e-Diagnose-Fachanwendung gespeicherte Ressourcen (`Reference.reference`).
+Bei Referenzen, die auf mehrere Ressourcentypen verweisen können (z. B. `recorder`, `asserter` oder `List.source`), ergibt sich aus dem jeweiligen `Reference.identifier.system`, ob es sich um eine OID oder ein bPK-GH handelt. Die e-Diagnose-Fachanwendung kann daraus den Identifier eindeutig zuordnen. Verweise auf Einträge (`List.entry.item`) sind hingegen immer Referenzen auf bereits in der e-Diagnose-Fachanwendung gespeicherte Ressourcen (`Reference.reference`).
 
 <div class="dragon" markdown="1">
 Aktuell wird in einer AG des TC FHIR daran gearbeitet, wie die e-Diagnose-Fachanwendung die Informationen aus dem GDA-I auf Basis einer OID auf die `Practitioner`-, `PractitionerRole`- und/oder `Organization`-Ressourcen umlegen kann. Die Ergebnisse dieser AG werden in die Implementierung der e-Diagnose-Fachanwendung einfließen.
@@ -48,7 +48,7 @@ Das folgende Beispiel zeigt denselben Eintrag einmal als übermittelte und einma
 
 **Konvention für die Beispiele:** Beispiele mit dem Suffix `Request` (z. B. [ConditionEntry01Request](Condition-ConditionEntry01Request.html), [AllergyEntry01Request](AllergyIntolerance-AllergyEntry01Request.html), [ProcedureEntry01Request](Procedure-ProcedureEntry01Request.html) sowie die in den `$write`-Parametern übermittelten Summary-Listen) zeigen die Ressource so, wie sie die Client-Anwendung übermittelt, also mit logischen Referenzen. Alle anderen Beispiele zeigen die Ressource so, wie sie die e-Diagnose-Fachanwendung speichert und zurückliefert, also mit aufgelösten Referenzen. Für die übrigen Einträge der [Patient Journey](patient_journey.html) gilt dasselbe Muster; auf eigene Request-Beispiele wird verzichtet.
 
-### Abgrenzung der e-Diagnose-Fachanwendungen zu Client-Applikationen
+### Abgrenzung der e-Diagnose-Fachanwendung zu Client-Applikationen
 
 Die e-Diagnose-Fachanwendung bietet ein Mindestmaß an Funktionalität, um den Anforderungen gerecht zu werden. Darüber hinaus liegt es aber in der Verantwortung der Softwarehersteller für Client-Applikationen weitere Funktionen zu implementieren.
 
@@ -64,14 +64,14 @@ Mögliche Funktionen umfassen beispielsweise
 Für alle Transaktionen wird vorausgesetzt, dass entsprechend der [FHIR RESTful API](https://hl7.org/fhir/R4/http.html) ein `[base]` bekannt ist und für alle Interaktionen verwendet werden kann.
 
 <div class="note-to-balloters" markdown="1">
-Die Umsetzung des Patientenkontakts in den Transaktionen ist nicht Teil des Ballots. Der konkrete Zugriff wird in der Lösungsarchitektur beschrieben. 
+Die Umsetzung des Patientenkontexts in den Transaktionen ist nicht Teil des Ballots. Der konkrete Zugriff wird in der Lösungsarchitektur beschrieben. 
 
 In diesem IG werden daher alle Requests ab dem `/[type]` dargestellt.
 </div>
 
 ### MustSupport-Kennzeichnung von relevanten Elementen
 
-Relevanten Elemente innerhalb der Profile werden mit [MustSupport](https://hl7.org/fhir/R4/conformance-rules.html#mustSupport) gekennzeichnet.
+Relevante Elemente innerhalb der Profile werden mit [MustSupport](https://hl7.org/fhir/R4/conformance-rules.html#mustSupport) gekennzeichnet.
 
 Alle so gekennzeichneten Elemente werden von der e-Diagnose-Fachanwendung verarbeitet. 
 

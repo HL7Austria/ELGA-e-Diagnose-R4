@@ -1,7 +1,7 @@
 
 
 ### Begriffsdefinitionen
-Im Rahmen der Anwendung e-Diagnose werden folgenden Begriffe definiert:
+Im Rahmen der Anwendung e-Diagnose werden folgende Begriffe definiert:
 
 - **Einträge**: Alle vom GDA erfassten medizinischen Informationen. Folgende Arten von Einträgen können erfasst werden:  
 

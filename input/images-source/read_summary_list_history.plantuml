@@ -52,7 +52,7 @@ skinparam sequence {
 !define COLOR_ERROR    #FF8C0035
 
 actor USER_1 as "GDA / ELGA-Teilnehmer" COLOR_USER_1
-participant eDiag_FA as "e-Diagnose Fachanwendung" COLOR_DIAG_FA
+participant eDiag_FA as "e-Diagnose-Fachanwendung" COLOR_DIAG_FA
 
 autonumber
 activate USER_1 COLOR_USER_1
